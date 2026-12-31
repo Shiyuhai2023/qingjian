@@ -472,6 +472,46 @@ mod tests {
         );
     }
 
+    /// `docs/design/settings.md` 点名的 `general.` / `apps.` / `shortcut.` / `status_bar.` 配置键
+    /// 必须是真实存在的配置字段：改字段名或删字段时，文档在这里红出来，不许悄悄漂移。
+    #[test]
+    fn design_settings_config_keys_exist() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/design/settings.md");
+        let doc = std::fs::read_to_string(path).unwrap();
+        let sections = ["general", "apps", "shortcut", "status_bar"];
+        let mut checked: Vec<(&str, &str)> = Vec::new();
+        let mut segments = doc.split('`');
+        while let (Some(_), Some(seg)) = (segments.next(), segments.next()) {
+            let mut parts = seg.split('.');
+            let Some(section) = parts.next() else {
+                continue;
+            };
+            let Some(field) = parts.next() else { continue };
+            if parts.next().is_some()
+                || !sections.contains(&section)
+                || field.is_empty()
+                || !field
+                    .chars()
+                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
+            {
+                continue;
+            }
+            checked.push((section, field));
+        }
+        assert!(
+            checked.len() >= 40,
+            "settings.md 里应至少解析出 40 个配置键，解析逻辑是不是坏了：{}",
+            checked.len()
+        );
+        let tree = serde_json::to_value(qingjian_platform::Config::default()).unwrap();
+        for (section, field) in &checked {
+            assert!(
+                tree.get(*section).is_some_and(|v| v.get(*field).is_some()),
+                "docs/design/settings.md 点名的 `{section}.{field}` 不是真实配置字段"
+            );
+        }
+    }
+
     #[test]
     fn mode_policy_requires_shift_only_on_macos() {
         assert!(Platform::MacOs.mode_policy_requires_shift());
