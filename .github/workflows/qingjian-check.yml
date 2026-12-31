@@ -1,4 +1,4 @@
-# qingjian-ci v1 test 0d38ce615524eeeeab0ae7f96f7dbe7af5bec9f5 qingjian-windows-tsf 76d295b811aa
+# qingjian-ci v1 test 0d38ce615524eeeeab0ae7f96f7dbe7af5bec9f5 - b9ae8f14e942
 name: qingjian-test
 on:
   push:
@@ -25,4 +25,4 @@ jobs:
           toolchain: 1.100.0
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Windows test
-        run: cargo test --locked -p qingjian-windows-tsf
+        run: cargo test --locked --workspace --exclude qingjian-macos
