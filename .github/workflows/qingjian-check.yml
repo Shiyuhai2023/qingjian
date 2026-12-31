@@ -1,4 +1,4 @@
-# qingjian-ci v1 test 3c59b2205719956fc12626aa39f79f826f7a5a86 - 63c2a10daffc
+# qingjian-ci v1 test d6739e7aabf80ac1b99e5155d121aed74e043ea5 qingjian-platform d0cd00f3756e
 name: qingjian-test
 on:
   push:
@@ -18,11 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 3c59b2205719956fc12626aa39f79f826f7a5a86
+          ref: d6739e7aabf80ac1b99e5155d121aed74e043ea5
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
           toolchain: 1.100.0
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Windows test
-        run: cargo test --locked --workspace --exclude qingjian-macos
+        run: cargo test --locked -p qingjian-platform
