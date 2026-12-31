@@ -44,8 +44,8 @@ fn chinese_punctuation_is_full_width_only_when_not_composing() {
 #[test]
 fn slash_maps_to_dunhao_when_full_width_punctuation_is_on() {
     let slash = KeyEvent::new(0xBF, Some('/'), Default::default());
-    let mut router = router();
-    let (outcome, commit, _) = press(&mut router, slash);
+    let mut chinese = router();
+    let (outcome, commit, _) = press(&mut chinese, slash);
     assert_eq!(
         (outcome, commit),
         (KeyOutcome::Consumed, Some("、".to_owned()))
