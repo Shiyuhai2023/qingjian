@@ -1,4 +1,4 @@
-# qingjian-ci v1 package c8a5ea96ecf7bf4271b74189924a32ac2f7b9640 - 5f86e012a82d
+# qingjian-ci v1 package 740f927b1bafbef50b2c3d1d6434d2ffafcebc0d - 43d137131f56
 # 在 GitHub 上按需打 Windows 安装包，产物作为 Actions artifact 下载（开发自测用，不发 Release）。
 # 触发：推到 ci/windows-build 分支；本文件进了默认分支后，也可在 Actions 页手动 Run workflow 或用 gh workflow run。
 # 打包流程与 release.yml 的 windows job 相同：不签名、QINGJIAN_UIACCESS=0，装出来的包只用于本机自测。
@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: c8a5ea96ecf7bf4271b74189924a32ac2f7b9640
+          ref: 740f927b1bafbef50b2c3d1d6434d2ffafcebc0d
           persist-credentials: false
 
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
