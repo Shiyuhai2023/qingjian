@@ -1,4 +1,4 @@
-# qingjian-ci v1 test 52f90c0f2ca639eeffd3e9be08b56856723befb7 - 5edc28e642f8
+# qingjian-ci v1 test c8a5ea96ecf7bf4271b74189924a32ac2f7b9640 - 18a9a83350c0
 name: qingjian-test
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 52f90c0f2ca639eeffd3e9be08b56856723befb7
+          ref: c8a5ea96ecf7bf4271b74189924a32ac2f7b9640
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
