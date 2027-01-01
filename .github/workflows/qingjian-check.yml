@@ -1,4 +1,4 @@
-# qingjian-ci v1 test 74f741984ade11eb76122a962af311b03229fc68 - e7f2497c52f1
+# qingjian-ci v1 test 36160b67562f3dcf46bd188cf09176e28dfc4152 - c6f9cfe6097f
 name: qingjian-test
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 74f741984ade11eb76122a962af311b03229fc68
+          ref: 36160b67562f3dcf46bd188cf09176e28dfc4152
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
